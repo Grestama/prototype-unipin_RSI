@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", Arial, Helvetica, sans-serif;
+  --font-mono: "Poppins", Arial, Helvetica, sans-serif;
+  --color-canvas: #0B0D12;
+  --color-surface: #14171F;
+  --color-elevated: #1B1F2A;
+  --color-hover: #232836;
+  --color-brand: #FF6B00;
+  --color-brand-hover: #FF8224;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  input,
+  button,
+  select,
+  textarea,
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-sans);
+  }
+
+  html,
+  body {
+    background-color: #0B0D12;
+    color: #F4F5F7;
+    overflow-x: clip;
+  }
+}
+
+@layer utilities {
+  .border {
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-width: 2px;
+  }
+  .border-b {
+    border-bottom-width: 2px;
+  }
+  .border-l {
+    border-left-width: 2px;
+  }
+  .border-r {
+    border-right-width: 2px;
+  }
+  .border-white\/6 {
+    border-color: #222633;
+  }
+  .border-white\/8 {
+    border-color: #262B38;
+  }
+  .border-white\/10 {
+    border-color: #2F3547;
+  }
+  .border-white\/12 {
+    border-color: #384056;
+  }
+  .divide-white\/6 > :not(:last-child) {
+    border-bottom-width: 2px;
+    border-color: #222633;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 26px, 0) scale(0.95);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawerSlide {
+  from {
+    opacity: 0.5;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes carouselBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 16s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 20s ease-in-out infinite;
+}
+
+.animate-page-enter {
+  animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlide 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-carousel-bar {
+  transform-origin: left center;
+  animation: carouselBar 5500ms linear infinite;
+}
+
+@keyframes toastCountdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rowFlash {
+  0% {
+    background-color: rgba(255, 107, 0, 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkBurst {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--deg, 0deg)) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--deg, 0deg)) translateY(-38px) scale(0.35);
+  }
+}
+
+@keyframes gameSymbolDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(12px, -18px, 0) rotate(8deg);
+  }
+  66% {
+    transform: translate3d(-10px, -8px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes gameParticleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.6);
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -140px, 0) scale(1.1);
+  }
+}
+
+@keyframes gameGridPulse {
+  0%, 100% {
+    opacity: 0.14;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.24;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-game-drift {
+  animation: gameSymbolDrift 14s ease-in-out infinite;
+}
+
+.animate-game-drift-alt {
+  animation: gameSymbolDrift 18s ease-in-out infinite reverse;
+}
+
+.animate-game-particle {
+  animation: gameParticleRise 9s linear infinite;
+}
+
+@keyframes arenaSweep {
+  0% {
+    transform: translate3d(-40%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.animate-arena-sweep {
+  animation: arenaSweep 16s linear infinite;
+}
+
+.animate-toast-countdown {
+  transform-origin: left center;
+  animation: toastCountdown 3400ms linear forwards;
+}
+
+.animate-check-pop {
+  animation: checkPop 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-row-flash {
+  animation: rowFlash 900ms ease-out both;
+}
+
+.animate-typing-dot {
+  animation: typingBounce 1s infinite ease-in-out;
+}
+
+.animate-spark {
+  animation: sparkBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Angled glossy sheen sweep on hover */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 107, 0, 0.14) 52%,
+    transparent 65%
+  );
+  transform: translateX(-65%) rotate(8deg);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-sheen:hover::after {
+  transform: translateX(65%) rotate(8deg);
+}
+
+/* Minimalist dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141824;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  #printable-report {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #e5e7eb !important;
+    padding: 0 !important;
+  }
+  #printable-report h2,
+  #printable-report h3,
+  #printable-report strong {
+    color: #111827 !important;
+  }
+  #printable-report p,
+  #printable-report td,
+  #printable-report th {
+    color: #374151 !important;
+  }
+  #printable-report .print-card {
+    background: #f9fafb !important;
+    border-color: #e5e7eb !important;
+    break-inside: avoid;
+  }
+}
